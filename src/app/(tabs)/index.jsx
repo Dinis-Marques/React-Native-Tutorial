@@ -12,7 +12,7 @@ import { getGoals } from "../storage/goals";
 
 export default function HomeScreen() {
   const [meals, setMeals] = useState([]);
-  const [calGoal, setCalGoal] = useState(0);
+  const [calGoal, setCalGoal] = useState(2000);
   const [proGoal, setProGoal] = useState(0);
   const [carbGoal, setCarbGoal] = useState(0);
   const [fatGoal, setFatGoal] = useState(0);
