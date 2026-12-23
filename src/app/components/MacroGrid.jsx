@@ -1,7 +1,11 @@
 import { StyleSheet, View } from "react-native";
 import MacroCard from "./MacroCard";
+import { getGoals } from "../storage/goals";
+import { useState } from "react";
+import { useFocusEffect } from "expo-router";
 
-export default function MacroGrid({meals}){
+export default function MacroGrid({meals, calGoal, proGoal, carbGoal, fatGoal}){
+
     const totals = meals.reduce(
       (acc, meal) => ({
         calories: acc.calories + meal.calories,
@@ -13,10 +17,10 @@ export default function MacroGrid({meals}){
     )
     return (
         <View style={styles.grid}>
-            <MacroCard label='Calories' value={`${totals.calories}g`} goal='2,000g' color='#ff6b6b' />
-            <MacroCard label='Protein' value={`${totals.protein}g`}  goal='150g' color='#4ecdc4' />
-            <MacroCard label='Carbs' value={`${totals.carbs}g`} goal='250g' color='#ffd93d' />
-            <MacroCard label='Fat' value={`${totals.fat}g`} goal='65g' color='#6bcb77' />
+            <MacroCard label='Calories' value={`${totals.calories}g`} goal={`${calGoal}g`} color='#ff6b6b' />
+            <MacroCard label='Protein' value={`${totals.protein}g`}  goal={`${proGoal}g`} color='#4ecdc4' />
+            <MacroCard label='Carbs' value={`${totals.carbs}g`} goal={`${carbGoal}g`} color='#ffd93d' />
+            <MacroCard label='Fat' value={`${totals.fat}g`} goal={`${fatGoal}g`} color='#6bcb77' />
         </View>
     )
 }

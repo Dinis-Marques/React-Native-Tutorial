@@ -8,9 +8,16 @@ import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import ShareButton from "../components/ShareButton";
 import CopyButton from '../components/CopyButton';
+import { getGoals } from "../storage/goals";
 
 export default function HomeScreen() {
   const [meals, setMeals] = useState([]);
+  const [calGoal, setCalGoal] = useState(0);
+  const [proGoal, setProGoal] = useState(0);
+  const [carbGoal, setCarbGoal] = useState(0);
+  const [fatGoal, setFatGoal] = useState(0);
+
+
 
   const loadMeals = async () => {
     const data = await getMeals();
@@ -18,9 +25,23 @@ export default function HomeScreen() {
     console.log('Loaded meals: ', data);
   }
 
+  const loadGoals = async () => {
+    const data = await getGoals()
+
+
+    console.log('Data:', data);
+    console.log('Calories:', data.calGoal);
+
+    setCalGoal(data.calGoal)
+    setProGoal(data.proGoal)
+    setCarbGoal(data.carbGoal)
+    setFatGoal(data.fatGoal) 
+  }
+
   useFocusEffect(
     useCallback(() => {
       loadMeals();
+      loadGoals();
     }, [])
   )
 
@@ -31,7 +52,12 @@ export default function HomeScreen() {
           <ShareButton meals={meals} />
         </View>
         <HomeHeader/>
-        <MacroGrid meals={meals}/>
+        <MacroGrid meals={meals}
+         calGoal={calGoal}
+         proGoal={proGoal}
+         carbGoal={carbGoal}
+         fatGoal={fatGoal}
+         />
         <CopyButton meals={meals}/>
         <RecentMeals meals={meals} onDelete={loadMeals}/>
     </ScrollView>

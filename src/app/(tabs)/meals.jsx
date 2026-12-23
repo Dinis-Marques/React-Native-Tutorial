@@ -5,6 +5,7 @@ import { useCallback, useState } from "react";
 import { getMeals, deleteAllMeals } from "../storage/meals";
 import { useFocusEffect } from "expo-router";
 
+
 export default function MealsScreen(){
     const [meals, setMeals] = useState([]);
 
