@@ -7,7 +7,7 @@ For learning purposes, I decided to expand the original project in order too put
 ### Customizable Goals
 <img width="976" height="154" alt="image" src="https://github.com/user-attachments/assets/55fe190f-bc38-440a-bc44-004405fec236" />
 Originally, these values were hardcoded into the app. To make it more interactive, I created a settings tab so the users could personalize their goals.
-Doing this I had to utilize the ```AsyncStorage``` functionality to save the data for the goals:
+Doing this I had to utilize the | AsyncStorage | functionality to save the data for the goals:
 
 ```jsx
 import AsyncStorage from '@react-native-async-storage/async-storage';
