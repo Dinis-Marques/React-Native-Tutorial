@@ -1,61 +1,26 @@
-<<<<<<< HEAD
-# Welcome to your Expo app 👋
+# Project's Foundation
+This project was originally built by following the Youtube Tutorial below:
+[YouTube Tutorial](https://www.youtube.com/watch?v=XCifkDC0yXA)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## My own Contributions
+For learning purposes, I decided to expand the original project in order too put in practice what I have learned.
+### Customizable Goals
+<img width="976" height="154" alt="image" src="https://github.com/user-attachments/assets/55fe190f-bc38-440a-bc44-004405fec236" />
+Originally, these values were hardcoded into the app. To make it more interactive, I created a settings tab so the users could personalize their goals.
+Doing this I had to utilize the **`AsyncStorage`** functionality to save the data for the goals:
 
-## Get started
+```jsx
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-1. Install dependencies
+const GOALS_KEY = 'goals'
 
-   ```bash
-   npm install
-   ```
+export const getGoals = async () => {
+    const data = await AsyncStorage.getItem(GOALS_KEY);
+    return data ? JSON.parse(data) : [];
+}
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+export const setGoals = async (goals) => {
+    console.log(goals)
+    await AsyncStorage.setItem(GOALS_KEY, JSON.stringify(goals))
+}
 ```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
-=======
-# React-Native-Tutorial
-A React Native project following a tutorial on Youtube. 
->>>>>>> e5a6cd8f917f3442b11f6b0e2a080d1d29de99f8
